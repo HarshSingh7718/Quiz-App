@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Quiz App</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="flex items-center justify-center min-h-screen p-4 bg-slate-100">
+    <div
+      class="w-full max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl p-6 md:p-8 relative"
+    >
+      <div
+        id="coin-display"
+        class="absolute top-6 right-6 flex items-center gap-2 bg-yellow-100 text-yellow-800 font-bold px-4 py-2 rounded-full z-10"
+      >
+        <i class="fa-solid fa-coins"></i>
+        <span id="coin-count">0</span>
+      </div>
+
+      <div id="start-screen" class="screen">
+        <h1
+          class="text-3xl md:text-4xl font-bold text-center text-slate-800 mb-2 pt-12"
+        >
+          Welcome to the Quiz!
+        </h1>
+        <p class="text-center text-slate-500 mb-8">Select your challenge</p>
+        <div class="space-y-6">
+          <div>
+            <label
+              for="category"
+              class="block text-lg font-semibold text-slate-700 mb-2"
+              >Category:</label
+            >
+            <select
+              id="category"
+              class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+            >
+              <option value="programming">Programming</option>
+              <option value="gaming">Gaming</option>
+              <option value="mathematics">Mathematics</option>
+              <option value="entertainment">Entertainment</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              for="num-questions"
+              class="block text-lg font-semibold text-slate-700 mb-2"
+              >Number of Questions:</label
+            >
+            <select
+              id="num-questions"
+              class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+            >
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+            </select>
+          </div>
+
+          <button
+            id="start-btn"
+            class="w-full bg-indigo-600 text-white font-bold py-4 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300 transition-transform transform hover:scale-105"
+          >
+            Start Quiz
+          </button>
+
+          <div class="border-t border-slate-200 pt-6">
+            <h3 class="text-lg font-semibold text-slate-700 mb-4 text-center">
+              Personal Growth Quizzes
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <button
+                id="start-personal-talk"
+                class="relative group w-full bg-purple-600 text-white font-bold py-4 rounded-lg hover:bg-purple-700 focus:outline-none focus:ring-4 focus:ring-purple-300 transition-transform transform hover:scale-105"
+              >
+                <i class="fa-solid fa-crown mr-2"></i> Personal Talk
+                <span
+                  class="absolute -top-10 left-1/2 -translate-x-1/2 w-max bg-slate-800 text-white text-sm px-3 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
+                  >Costs 8 Coins</span
+                >
+              </button>
+              <button
+                id="start-health-wealth"
+                class="relative group w-full bg-amber-500 text-white font-bold py-4 rounded-lg hover:bg-amber-600 focus:outline-none focus:ring-4 focus:ring-amber-300 transition-transform transform hover:scale-105"
+              >
+                <i class="fa-solid fa-crown mr-2"></i> Health is Wealth
+                <span
+                  class="absolute -top-10 left-1/2 -translate-x-1/2 w-max bg-slate-800 text-white text-sm px-3 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
+                  >Costs 8 Coins</span
+                >
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-200 pt-6">
+            <h3 class="text-lg font-semibold text-slate-700 mb-4 text-center">
+              → AI Generated Quiz
+            </h3>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <input
+                type="text"
+                id="ai-topic-input"
+                placeholder="Enter any topic..."
+                class="flex-grow p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition"
+              />
+              <button
+                id="generate-ai-quiz-btn"
+                class="bg-teal-500 text-white font-bold py-3 px-6 rounded-lg hover:bg-teal-600 focus:outline-none focus:ring-4 focus:ring-teal-300 transition-transform transform hover:scale-105"
+              >
+                Generate
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-screen" class="screen hidden">
+        <button
+          id="quit-btn"
+          class="absolute top-6 left-6 text-2xl text-slate-400 hover:text-red-500 transition-colors z-10"
+          title="Quit Quiz"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="flex justify-between items-center mb-6">
+          <div class="text-lg font-medium text-slate-600">
+            Question <span id="current-question"></span> /
+            <span id="total-questions"></span>
+          </div>
+          <div
+            id="timer"
+            class="w-16 h-16 bg-slate-200 border-4 border-slate-300 rounded-full flex items-center justify-center text-2xl font-bold text-slate-800 transition-colors"
+          >
+            15
+          </div>
+        </div>
+        <div
+          id="question-container"
+          class="flex justify-between items-start gap-4 mb-6"
+        >
+          <h2
+            id="question-text"
+            class="text-xl md:text-2xl font-semibold text-slate-800 leading-tight flex-1"
+          ></h2>
+          <div
+            id="guess-icon-container"
+            class="relative group"
+            title="Get a hint"
+          >
+            <i
+              id="guess-icon"
+              class="fa-regular fa-lightbulb text-3xl text-yellow-400"
+            ></i>
+            <span
+              id="hint-count"
+              class="absolute -top-1 -right-2 bg-indigo-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
+            ></span>
+          </div>
+        </div>
+        <div
+          id="options-container"
+          class="grid grid-cols-1 md:grid-cols-2 gap-4"
+        ></div>
+        <div
+          id="navigation-container"
+          class="mt-8 flex justify-end items-center"
+        >
+          <div class="flex gap-4">
+            <button
+              id="prev-btn"
+              class="bg-slate-200 text-slate-700 font-bold py-3 px-6 rounded-lg hover:bg-slate-300 focus:outline-none focus:ring-4 focus:ring-slate-300 transition"
+            >
+              Previous
+            </button>
+            <button
+              id="next-btn"
+              class="bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300 transition hidden"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="results-screen" class="screen hidden">
+        <h1
+          class="text-3xl md:text-4xl font-bold text-center text-slate-800 mb-4"
+        >
+          Quiz Complete!
+        </h1>
+        <div
+          id="grade"
+          class="text-center text-2xl font-semibold mb-6 text-indigo-600"
+        ></div>
+        <div
+          id="coin-award-message"
+          class="text-center text-lg font-semibold text-yellow-600 mb-6 hidden"
+        >
+          <i class="fa-solid fa-coins"></i> You've earned 10 coins!
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center mb-8">
+          <div class="bg-slate-100 p-4 rounded-lg">
+            <p class="text-lg font-semibold text-slate-700">Total</p>
+            <p id="result-total" class="text-3xl font-bold text-slate-900"></p>
+          </div>
+          <div class="bg-green-100 p-4 rounded-lg">
+            <p class="text-lg font-semibold text-green-700">Correct</p>
+            <p
+              id="result-correct"
+              class="text-3xl font-bold text-green-800"
+            ></p>
+          </div>
+          <div class="bg-red-100 p-4 rounded-lg">
+            <p class="text-lg font-semibold text-red-700">Wrong</p>
+            <p id="result-wrong" class="text-3xl font-bold text-red-800"></p>
+          </div>
+          <div class="bg-yellow-100 p-4 rounded-lg">
+            <p class="text-lg font-semibold text-yellow-700">Skipped</p>
+            <p
+              id="result-skipped"
+              class="text-3xl font-bold text-yellow-800"
+            ></p>
+          </div>
+        </div>
+
+        <div id="review-container" class="mt-8">
+          <h2 class="text-2xl font-bold text-slate-800 mb-4 text-center">
+            Review Your Answers
+          </h2>
+          <div
+            id="review-answers"
+            class="space-y-4 max-h-96 overflow-y-auto pr-2"
+          ></div>
+        </div>
+
+        <button
+          id="play-again-btn"
+          class="mt-8 w-full bg-indigo-600 text-white font-bold py-4 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300 transition-transform transform hover:scale-105"
+        >
+          Play Again
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="message-modal"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-overlay hidden"
+    >
+      <div
+        class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full text-center"
+      >
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
